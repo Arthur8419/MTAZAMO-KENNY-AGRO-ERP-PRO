@@ -1,0 +1,23 @@
+MTAZAMO & KENNY AGRO ERP PRO - Windows Installer Build Status
+Version: 1.0.3
+
+Source validation reported in the supplied package:
+- node --check backend/server.js: PASS
+- node --check desktop/main.js: PASS
+- 12 static smoke checks: PASS
+
+Installer status:
+- A Windows NSIS installer (.exe) has NOT been produced or verified.
+- Dependency installation timed out in the previous build environment.
+- Do not treat this source package as an installed or production-validated application.
+
+Build on Windows 10/11:
+1. Install Node.js 22 and PostgreSQL 15/16.
+2. Open the MTAZAMO_KENNY_AGRO_DESKTOP folder.
+3. Run windows\BUILD_WINDOWS_INSTALLER.bat.
+4. If successful, retrieve the installer from release\.
+
+Before live use, configure PostgreSQL and a unique JWT_SECRET, initialize the database,
+change initial administrator credentials, and test company separation, backup/restore,
+printing, and business workflows. EFD/VFD requires approved provider/device credentials
+and separate integration verification.
