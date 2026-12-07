@@ -1,0 +1,34 @@
+{
+  "name": "mtazamo-kenny-agro-erp-desktop",
+  "version": "1.0.3",
+  "description": "Windows desktop ERP shell for MTAZAMO COMPANY LIMITED and KENNY AGRO TANZANIA LIMITED",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:server": "node backend/server.js",
+    "dist:win": "electron-builder --win nsis --x64",
+    "check": "node --check backend/server.js && node --check desktop/main.js && node tests/smoke-check.js",
+    "test": "npm run check"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "tz.fasmart.mtazamo.kennyagro.erp",
+    "productName": "MTAZAMO & KENNY AGRO ERP PRO",
+    "directories": { "output": "release" },
+    "files": ["desktop/**/*", "backend/**/*", "frontend/**/*", ".env.example", "package.json", "node_modules/**/*"],
+    "win": { "target": ["nsis"], "artifactName": "MTAZAMO-KENNY-ERP-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "perMachine": false },
+    "asar": true
+  }
+}
